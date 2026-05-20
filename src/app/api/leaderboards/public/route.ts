@@ -28,7 +28,7 @@ function getDemoLeaderboards() {
         rank9: 100,
         rank10: 75,
       },
-      prizeText: 'DEMO DATA - ALL PRIZES ARE IN CREDITS *',
+      prizeText: 'ALL PRIZES ARE IN CREDITS *',
       topThree: [
         { rank: 1, username: 'LuckyLion', wagered: 48250.65 },
         { rank: 2, username: 'CashNova', wagered: 41990.2 },
@@ -69,7 +69,7 @@ function getDemoLeaderboards() {
         rank9: 125,
         rank10: 100,
       },
-      prizeText: 'DEMO DATA - ALL PRIZES ARE IN CREDITS *',
+      prizeText: 'ALL PRIZES ARE IN CREDITS *',
       topThree: [
         { rank: 1, username: 'CryptoKing', wagered: 91350.4 },
         { rank: 2, username: 'MegaMira', wagered: 84420.7 },
