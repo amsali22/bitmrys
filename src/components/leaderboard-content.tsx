@@ -58,25 +58,25 @@ function TimeRemaining({ endDate }: { endDate: Date }) {
     <div className="flex justify-center gap-3 mt-4">
       <div className="text-center">
         <div className="bg-slate-800/60 rounded-lg px-4 py-2 min-w-[70px]">
-          <div className="text-3xl font-bold text-cyan-400">{timeLeft.days}</div>
+          <div className="text-3xl font-bold text-yellow-400">{timeLeft.days}</div>
           <div className="text-xs text-gray-400 uppercase">Days</div>
         </div>
       </div>
       <div className="text-center">
         <div className="bg-slate-800/60 rounded-lg px-4 py-2 min-w-[70px]">
-          <div className="text-3xl font-bold text-cyan-400">{timeLeft.hours}</div>
+          <div className="text-3xl font-bold text-yellow-400">{timeLeft.hours}</div>
           <div className="text-xs text-gray-400 uppercase">Hrs</div>
         </div>
       </div>
       <div className="text-center">
         <div className="bg-slate-800/60 rounded-lg px-4 py-2 min-w-[70px]">
-          <div className="text-3xl font-bold text-cyan-400">{timeLeft.minutes}</div>
+          <div className="text-3xl font-bold text-yellow-400">{timeLeft.minutes}</div>
           <div className="text-xs text-gray-400 uppercase">Min</div>
         </div>
       </div>
       <div className="text-center">
         <div className="bg-slate-800/60 rounded-lg px-4 py-2 min-w-[70px]">
-          <div className="text-3xl font-bold text-cyan-400">{timeLeft.seconds}</div>
+          <div className="text-3xl font-bold text-yellow-400">{timeLeft.seconds}</div>
           <div className="text-xs text-gray-400 uppercase">Sec</div>
         </div>
       </div>
@@ -131,7 +131,7 @@ export default function LeaderboardContent() {
         }) => ({
           id: lb._id,
           name: lb.bonusName || lb.name,
-          logo: lb.bonusLogo || '/images/logos/eldoah.png',
+          logo: lb.bonusLogo || '/images/logos/melbet.png',
           url: lb.bonusUrl || '#',
           endDate: new Date(lb.endDate),
           prizes: lb.prizes || { first: 0, second: 0, third: 0 },
@@ -175,60 +175,83 @@ export default function LeaderboardContent() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
-            <span className="text-cyan-400">{currentLeaderboard.name}</span>
-          </h1>
+          {currentLeaderboard.logo && (
+            <div className="flex justify-center mb-6">
+              <div className="bg-white rounded-xl px-6 py-3">
+                {currentLeaderboard.logo.startsWith('http') ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={currentLeaderboard.logo}
+                    alt={currentLeaderboard.name}
+                    className="h-14 md:h-16 w-auto object-contain"
+                  />
+                ) : (
+                  <Image
+                    src={currentLeaderboard.logo}
+                    alt={currentLeaderboard.name}
+                    width={240}
+                    height={240}
+                    className="h-14 md:h-16 w-auto object-contain"
+                    priority
+                  />
+                )}
+              </div>
+            </div>
+          )}
+          <h1 className="sr-only">Melbet</h1>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">LEADERBOARD</h2>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="mb-8">
-          <p className="text-center text-gray-400 text-sm mb-4 uppercase">
-            Switch between {leaderboards.length} leaderboard{leaderboards.length !== 1 ? 's' : ''}
-          </p>
-          <div className="flex justify-center gap-2 flex-wrap">
-            {leaderboards.map((board, index) => (
-              <button
-                key={board.id}
-                onClick={() => setActiveTab(index)}
-                className={`relative p-3 rounded-lg transition-all ${
-                  activeTab === index
-                    ? 'bg-cyan-500/20 border-2 border-cyan-500'
-                    : 'bg-slate-800/40 border-2 border-transparent hover:border-cyan-500/30'
-                }`}
-              >
-                <div className="w-16 h-16 flex items-center justify-center">
-                  {board.logo && board.logo.startsWith('http') ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={board.logo}
-                      alt={board.name}
-                      className="w-full h-full object-contain"
-                    />
-                  ) : board.logo ? (
-                    <Image
-                      src={board.logo}
-                      alt={board.name}
-                      width={64}
-                      height={64}
-                      className="object-contain"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-slate-700 rounded-lg flex items-center justify-center text-xs text-gray-400">
-                      {board.name.slice(0, 2)}
-                    </div>
+        {leaderboards.length > 1 && (
+          <div className="mb-8">
+            <p className="text-center text-gray-400 text-sm mb-4 uppercase">
+              Switch between {leaderboards.length} leaderboards
+            </p>
+            <div className="flex justify-center gap-2 flex-wrap">
+              {leaderboards.map((board, index) => (
+                <button
+                  key={board.id}
+                  onClick={() => setActiveTab(index)}
+                  className={`relative p-3 rounded-lg transition-all ${
+                    activeTab === index
+                      ? 'bg-yellow-500/20 border-2 border-yellow-500'
+                      : 'bg-slate-800/40 border-2 border-transparent hover:border-yellow-500/30'
+                  }`}
+                >
+                  <div className="w-16 h-16 flex items-center justify-center">
+                    {board.logo && board.logo.startsWith('http') ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={board.logo}
+                        alt={board.name}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : board.logo ? (
+                      <Image
+                        src={board.logo}
+                        alt={board.name}
+                        width={64}
+                        height={64}
+                        className="object-contain"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-slate-700 rounded-lg flex items-center justify-center text-xs text-gray-400">
+                        {board.name.slice(0, 2)}
+                      </div>
+                    )}
+                  </div>
+                  {activeTab === index && (
+                    <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-yellow-500 rounded-full"></div>
                   )}
-                </div>
-                {activeTab === index && (
-                  <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-cyan-500 rounded-full"></div>
-                )}
-              </button>
-            ))}
+                </button>
+              ))}
+            </div>
           </div>
-          <p className="text-center text-gray-400 text-xs mt-4">
-            {currentLeaderboard.prizeText || 'ALL PRIZES ARE IN CREDITS *'}
-          </p>
-        </div>
+        )}
+
+        <p className="text-center text-gray-400 text-xs mb-8">
+          {currentLeaderboard.prizeText || 'ALL PRIZES ARE IN CREDITS *'}
+        </p>
 
         {/* Top 3 Podium */}
         <div className="grid grid-cols-3 gap-4 mb-8 max-w-4xl mx-auto items-end">
@@ -310,10 +333,10 @@ export default function LeaderboardContent() {
         </div>
 
         {/* Challengers Table */}
-        <div className="max-w-4xl mx-auto bg-slate-800/60 backdrop-blur-md border border-cyan-500/20 rounded-xl overflow-hidden">
+        <div className="max-w-4xl mx-auto bg-slate-800/60 backdrop-blur-md border border-yellow-500/20 rounded-xl overflow-hidden">
           <div className="bg-slate-900/50 px-6 py-4 border-b border-slate-700/50">
             <h3 className="text-white font-bold text-lg flex items-center gap-2">
-              <IconMedal className="w-5 h-5 text-cyan-400" />
+              <IconMedal className="w-5 h-5 text-yellow-400" />
               CHALLENGERS
             </h3>
           </div>
@@ -341,7 +364,7 @@ export default function LeaderboardContent() {
                       <span className="text-green-400 font-bold">${entry.wagered.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                     </td>
                     <td className="px-6 py-3 text-right">
-                      <span className="text-cyan-400 font-bold">{getPrizeForRank(entry.rank, currentLeaderboard.prizes)}</span>
+                      <span className="text-yellow-400 font-bold">{getPrizeForRank(entry.rank, currentLeaderboard.prizes)}</span>
                     </td>
                   </tr>
                 ))}
